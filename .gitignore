@@ -15,3 +15,4 @@ wandb/
 *.ckpt
 .ipynb_checkpoints/
 external/
+runs/*_console.log

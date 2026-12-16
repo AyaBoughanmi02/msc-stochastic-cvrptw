@@ -97,7 +97,7 @@ Some names in the code and in the result files are older than the names in the t
 
 ## Use of AI assistance
 
-As declared in the thesis, an AI assistant (Opus 5.5, Anthropic) was used for help with
+As declared in the thesis, an AI assistant (Claude Opus 5.5, Anthropic) was used for help with
 code and writing. The research questions, experimental design, runs and conclusions
 are the author's responsibility.
 
