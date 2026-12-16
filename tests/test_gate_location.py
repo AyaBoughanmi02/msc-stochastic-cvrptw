@@ -164,7 +164,7 @@ def test_constant_shift_inert_after_tanh_only(mode: str) -> None:
     if mode == "post_tanh":
         assert float(diff) < 1e-5                # softmax ignores a common shift
     else:
-        assert float(diff) > 1e-3                # the tanh turns it into a temperature
+        assert float(diff.detach()) > 1e-3       # the tanh turns it into a temperature
 
 
 def test_loader_reapplies_the_location(tmp_path) -> None:
