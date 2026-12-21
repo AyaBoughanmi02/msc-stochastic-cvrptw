@@ -54,6 +54,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--eta", type=float, default=0.6)
     p.add_argument("--field-scale", type=float, default=0.3)
     p.add_argument("--phase-k", type=float, default=1.0)
+    p.add_argument("--omega", type=float, default=0.0,
+                   help="share of the variance independent of road length; main runs use 1.0")
     # sweep
     p.add_argument("--weights", type=float, nargs="+",
                    default=[0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0])
@@ -78,7 +80,7 @@ def main() -> None:
     print(f"{args.batch_size} instances | n={args.n_customers} cap={args.capacity} "
           f"shift={args.shift_end} tw_half={args.tw_half_width} "
           f"service={args.service_time} | alpha={args.alpha} eta={args.eta} "
-          f"K={args.n_bins} | target share {args.target_share:.0%}\n")
+          f"K={args.n_bins} omega={args.omega} | target share {args.target_share:.0%}\n")
 
     header = (f"{'beta_var':>9} {'time_only':>10} {'cap_only':>9} {'distance':>9} "
               f"{'tard':>7} {'n_late':>7} {'late_rate':>10} {'w*':>7} {'saturated':>10}")
@@ -90,7 +92,7 @@ def main() -> None:
         sim_cfg = SimulatorConfig(
             n_bins=args.n_bins, period=args.shift_end, alpha=args.alpha,
             beta_var=beta_var, phase_k=args.phase_k, shift_end=args.shift_end,
-            eta=args.eta, field_scale=args.field_scale,
+            eta=args.eta, field_scale=args.field_scale, omega=args.omega,
         )
         assert_ripple_reachable(sim_cfg, args.service_time)
         stats = stoch_calibration_stats(
