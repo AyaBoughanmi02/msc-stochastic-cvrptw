@@ -26,6 +26,7 @@ would change the class hierarchy of existing checkpoints' code for no functional
 
 from __future__ import annotations
 
+import torch
 from torch import Tensor
 
 from src.data.graph_build import EncoderInputs, build_graph_tw
@@ -36,6 +37,42 @@ from src.models.cvrptw_stoch_policy import CVRPTWStochPolicy
 
 class CVRPTWMeanOnlyPolicy(CVRPTWStochPolicy):
     """Variant M0: mu in the encoder and the pointer, sigma^2 nowhere, no gate."""
+    
+    encode_per_instance: bool = True
+
+    def _unique_rows(self, env: CVRPTWStochEnv) -> Tensor | None:
+        """First row of each instance if the rows are S identical copies, else None.
+
+        Sharing a bank row is not enough: the copies must also have the same node
+        features, so a layout where copies differ (e.g. augmented coordinates) falls
+        back to encoding every row.
+        """
+        if not self.encode_per_instance:
+            return None
+        env = self._require_stoch_env(env)
+        b, b_inst = env.batch_size, env.bank.size(0)
+        if b_inst == 0 or b % b_inst != 0:
+            return None
+        s = b // b_inst
+        dev = env.instance_idx.device
+        if not torch.equal(env.instance_idx,
+                           torch.arange(b_inst, device=dev).repeat_interleave(s)):
+            return None
+        for field in (env.coords, env.demand, env.time_windows, env.service_time):
+            blocks = field.reshape(b_inst, s, *field.shape[1:])
+            if not torch.equal(blocks, blocks[:, :1].expand_as(blocks)):
+                return None
+        return torch.arange(0, b, s, device=dev)              # (B_inst,)
+
+    def _encoder_inputs_rows(self, env: CVRPTWStochEnv, rows: Tensor) -> EncoderInputs:
+        """`_encoder_inputs` restricted to `rows`: one graph per distinct instance."""
+        env = self._require_stoch_env(env)
+        moments = horizon_average(env.bank)                   # (B_inst, N, N, 2)
+        mu_bar = moments[env.instance_idx[rows]][..., :SIGMA2]  # (R, N, N, 1)
+        return build_graph_tw(
+            env.coords[rows], env.demand[rows], env.time_windows[rows],
+            env.service_time[rows], edge_attr=mu_bar.contiguous(),
+        )
 
     def _encoder_inputs(self, env: CVRPTWStochEnv) -> EncoderInputs:
         """Graph inputs whose edge feature is the horizon-averaged mu_bar ALONE.

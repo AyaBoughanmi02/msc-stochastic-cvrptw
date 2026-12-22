@@ -61,6 +61,54 @@ class CVRPTWPolicy(CVRPPolicy):
         """
         return None
 
+    def _unique_rows(self, env: CVRPTWEnv) -> Tensor | None:
+        """Row of the first copy of each distinct instance, or None. (B_inst,) long.
+
+        Hook: None here, so the encoder runs on every row as before. A variant that
+        returns rows is encoded once per instance and the embeddings are copied to the
+        POMO starts; it must also implement `_encoder_inputs_rows`.
+        """
+        return None
+
+    def _encoder_inputs_rows(self, env: CVRPTWEnv, rows: Tensor) -> EncoderInputs:
+        """Graph inputs for the rows returned by `_unique_rows` only."""
+        raise NotImplementedError(
+            f"{type(self).__name__} returns unique rows but has no _encoder_inputs_rows"
+        )
+
+    def _encode(self, env: CVRPTWEnv) -> tuple[Tensor, Tensor]:
+        """Run the encoder. Returns node embeddings (B, N, H) and graph embedding (B, H).
+
+        When `_unique_rows` finds S identical copies of each instance (the POMO layout),
+        the encoder runs on one copy per instance and the result is repeated S times.
+        Same function as encoding every copy: BatchNorm batch statistics are unchanged
+        by duplicating every sample S times, and autograd sums the gradients of the
+        copies. Only BatchNorm's running variance differs slightly, because its
+        unbiased correction uses the number of rows.
+        """
+        b, n = env.batch_size, env.num_nodes
+        rows = self._unique_rows(env)
+        if rows is None:
+            enc = self._encoder_inputs(env)  # hook: edge features
+            gate = self._encoder_gate_penalty(env, enc)  # (B*N*N,) or None
+            node_flat, global_emb = self.encoder(
+                enc.x, enc.edge_index, enc.edge_attr, enc.batch, gate_penalty=gate
+            )  # (B*N, H), (B, H)
+            return node_flat.view(b, n, -1), global_emb
+
+        b_inst = rows.numel()
+        enc = self._encoder_inputs_rows(env, rows)
+        if self._encoder_gate_penalty(env, enc) is not None:
+            raise RuntimeError(
+                "per-instance encoding does not support an encoder gate penalty"
+            )
+        node_flat, global_emb = self.encoder(
+            enc.x, enc.edge_index, enc.edge_attr, enc.batch, gate_penalty=None
+        )  # (B_inst*N, H), (B_inst, H)
+        reps = b // b_inst
+        node_emb = node_flat.view(b_inst, n, -1).repeat_interleave(reps, dim=0)  # (B, N, H)
+        return node_emb, global_emb.repeat_interleave(reps, dim=0)  # (B, H)
+
     def policy_metrics(self) -> dict[str, float]:
         """Scalars to log alongside training stats. Hook: variant D reports softplus(w)."""
         return {}
@@ -81,12 +129,7 @@ class CVRPTWPolicy(CVRPPolicy):
         dev = env.coords.device
 
         # --- encode once (6-dim node features: windows + service are static) ---
-        enc = self._encoder_inputs(env)                 # hook: edge features (A: distance)
-        gate = self._encoder_gate_penalty(env, enc)     # (B*N*N,) or None
-        node_flat, global_emb = self.encoder(
-            enc.x, enc.edge_index, enc.edge_attr, enc.batch, gate_penalty=gate
-        )                                       # (B*N, H), (B, H)
-        node_emb = node_flat.view(b, n, -1)     # (B, N, H)
+        node_emb, global_emb = self._encode(env)  # (B, N, H), (B, H)
         cache = self.decoder.precompute(node_emb)
 
         # --- autoregressive rollout ---
