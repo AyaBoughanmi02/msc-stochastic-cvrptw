@@ -1,0 +1,51 @@
+variant M0 | MEAN-ONLY: no gate, sigma^2 reaches no decision | beta_var randomised over [0.15, 0.6]
+stochastic CVRPTW | seed 2024 | cap 25 shift 4.0 tw_half 0.5 | alpha 0.3 beta_var 0.3 eta 0.6 zeta 0.0 omega 1.0 K 24 | tardiness_weight 2.0 | reward analytic | effective batch 32
+step    20/15000 | loss +1.6857 | cost 56.0431 | dist 46.9404 | tard 1.2303 | viol 3.321 | lr 1.26e-05 | 0.7 it/s
+step    40/15000 | loss +0.6442 | cost 57.1772 | dist 48.0608 | tard 1.2790 | viol 3.279 | lr 2.46e-05 | 0.7 it/s
+step    60/15000 | loss -0.0388 | cost 53.2374 | dist 52.3130 | tard 0.0692 | viol 0.393 | lr 3.66e-05 | 0.7 it/s
+step    80/15000 | loss -0.7829 | cost 49.4663 | dist 43.1274 | tard 0.6474 | viol 2.522 | lr 4.86e-05 | 0.7 it/s
+step   100/15000 | loss +0.2713 | cost 58.3426 | dist 43.1051 | tard 2.2702 | viol 5.349 | lr 6.06e-05 | 0.7 it/s
+step   120/15000 | loss +1.2151 | cost 56.2949 | dist 41.2705 | tard 2.1868 | viol 5.325 | lr 7.26e-05 | 0.7 it/s
+step   140/15000 | loss +0.9365 | cost 58.3023 | dist 40.4929 | tard 2.7642 | viol 6.140 | lr 8.46e-05 | 0.7 it/s
+step   160/15000 | loss -0.3560 | cost 51.8899 | dist 44.4142 | tard 0.8839 | viol 2.854 | lr 9.66e-05 | 0.7 it/s
+step   180/15000 | loss -0.6081 | cost 48.9367 | dist 43.3188 | tard 0.5836 | viol 2.225 | lr 1.09e-04 | 0.7 it/s
+step   200/15000 | loss +0.2544 | cost 54.4176 | dist 41.0765 | tard 1.8868 | viol 4.784 | lr 1.21e-04 | 0.7 it/s
+step   220/15000 | loss -0.1521 | cost 54.6679 | dist 43.1859 | tard 1.6330 | viol 4.108 | lr 1.33e-04 | 0.7 it/s
+step   240/15000 | loss +0.1476 | cost 49.2608 | dist 40.3825 | tard 1.0346 | viol 3.405 | lr 1.45e-04 | 0.7 it/s
+step   260/15000 | loss -0.0786 | cost 48.0000 | dist 40.9751 | tard 0.8062 | viol 2.706 | lr 1.56e-04 | 0.7 it/s
+step   280/15000 | loss +0.2198 | cost 52.4279 | dist 40.4926 | tard 1.6468 | viol 4.321 | lr 1.68e-04 | 0.7 it/s
+step   300/15000 | loss -0.1223 | cost 52.2149 | dist 42.3014 | tard 1.3103 | viol 3.647 | lr 1.80e-04 | 0.7 it/s
+step   320/15000 | loss -0.3913 | cost 48.3100 | dist 42.7841 | tard 0.6239 | viol 2.139 | lr 1.92e-04 | 0.7 it/s
+step   340/15000 | loss -0.5186 | cost 48.5677 | dist 43.1977 | tard 0.5806 | viol 2.104 | lr 2.04e-04 | 0.7 it/s
+step   360/15000 | loss -0.1371 | cost 54.8720 | dist 39.1505 | tard 2.4824 | viol 5.378 | lr 2.16e-04 | 0.7 it/s
+step   380/15000 | loss -2.1473 | cost 41.9385 | dist 35.6029 | tard 0.7348 | viol 2.433 | lr 2.28e-04 | 0.7 it/s
+step   400/15000 | loss -1.6524 | cost 32.7443 | dist 29.0917 | tard 0.3523 | viol 1.474 | lr 2.40e-04 | 0.7 it/s
+step   420/15000 | loss -3.2532 | cost 42.8844 | dist 26.9353 | tard 2.5153 | viol 5.459 | lr 2.52e-04 | 0.7 it/s
+step   440/15000 | loss -2.0117 | cost 31.9793 | dist 28.0135 | tard 0.3890 | viol 1.594 | lr 2.64e-04 | 0.7 it/s
+step   460/15000 | loss -2.8723 | cost 38.7156 | dist 27.4120 | tard 1.6178 | viol 4.034 | lr 2.76e-04 | 0.7 it/s
+step   480/15000 | loss -2.2249 | cost 32.2341 | dist 26.2331 | tard 0.6962 | viol 2.304 | lr 2.88e-04 | 0.7 it/s
+step   500/15000 | loss -3.1592 | cost 35.4969 | dist 25.7145 | tard 1.3327 | viol 3.558 | lr 2.99e-04 | 0.8 it/s
+  [eval] step   500 | val_cost 25.6293 (dist 24.0280 tard 0.2499 late 0.55) | best 25.6293  <- saved best
+step   520/15000 | loss -2.0211 | cost 30.8111 | dist 23.9504 | tard 0.8097 | viol 2.621 | lr 2.99e-04 | 0.7 it/s
+step   540/15000 | loss -4.0284 | cost 29.9853 | dist 25.6321 | tard 0.4501 | viol 1.727 | lr 2.99e-04 | 0.7 it/s
+step   560/15000 | loss -1.5318 | cost 28.6905 | dist 25.4266 | tard 0.3236 | viol 1.308 | lr 2.99e-04 | 0.7 it/s
+step   580/15000 | loss -2.1164 | cost 30.1715 | dist 24.5826 | tard 0.6389 | viol 2.156 | lr 2.99e-04 | 0.7 it/s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/msc-stochastic-cvrptw/scripts/train_stoch.py", line 522, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/msc-stochastic-cvrptw/scripts/train_stoch.py", line 445, in main
+    assert_gate_chain_inert(policy, val, sim_cfg, seed=step)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/msc-stochastic-cvrptw/src/models/gate_checks.py", line 345, in assert_gate_chain_inert
+    assert_encoder_gate_inert(policy.encoder, seed=seed)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/msc-stochastic-cvrptw/src/models/gate_checks.py", line 193, in assert_encoder_gate_inert
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: gate chain link 4 broken: a zero encoder gate changed the node embeddings bitwise, on a backend where repeating the same call does not. Variant D would not reduce to variant B with the gate off.

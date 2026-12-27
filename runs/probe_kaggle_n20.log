@@ -1,0 +1,14 @@
+variant M0 | MEAN-ONLY: no gate, sigma^2 reaches no decision | beta_var randomised over [0.15, 0.6]
+stochastic CVRPTW | seed 1 | cap 20 shift 4.0 tw_half 0.5 | alpha 0.3 beta_var 0.3 eta 0.6 zeta 0.0 omega 1.0 K 24 | tardiness_weight 2.0 | reward hybrid | effective batch 32
+step    20/200 | loss -0.2405 | cost 22.9019 | dist 16.2253 | tard 1.2970 | viol 2.041 | lr 6.15e-05 | 4.1 it/s
+step    40/200 | loss -0.7788 | cost 19.2621 | dist 14.8897 | tard 0.6365 | viol 1.550 | lr 1.11e-04 | 4.9 it/s
+step    60/200 | loss -0.4006 | cost 21.0541 | dist 14.1521 | tard 1.4162 | viol 2.035 | lr 1.45e-04 | 5.3 it/s
+step    80/200 | loss -0.4113 | cost 18.0997 | dist 13.0916 | tard 0.6835 | viol 1.821 | lr 1.59e-04 | 5.6 it/s
+step   100/200 | loss -0.3771 | cost 18.4215 | dist 12.8143 | tard 0.8548 | viol 1.949 | lr 1.50e-04 | 5.8 it/s
+step   120/200 | loss -0.1541 | cost 19.3148 | dist 12.7682 | tard 1.2483 | viol 2.025 | lr 1.04e-04 | 6.0 it/s
+step   140/200 | loss -0.4789 | cost 17.9964 | dist 12.3799 | tard 0.9125 | viol 1.896 | lr 6.26e-05 | 6.1 it/s
+step   160/200 | loss -0.9497 | cost 17.8617 | dist 11.9076 | tard 1.1157 | viol 1.861 | lr 2.96e-05 | 6.1 it/s
+step   180/200 | loss -1.0640 | cost 18.7278 | dist 12.3967 | tard 1.2495 | viol 1.916 | lr 8.32e-06 | 6.2 it/s
+step   200/200 | loss -0.0778 | cost 19.6760 | dist 12.5749 | tard 1.5215 | viol 2.029 | lr 1.00e-06 | 6.2 it/s
+  [eval] step   200 | val_cost 11.5026 (dist 10.6643 tard 0.1223 late 0.30) | best 11.5026  <- saved best
+done. best val_cost 11.5026. checkpoint: /kaggle/working/probe_n20.pt (latest: /kaggle/working/probe_n20_last.pt)

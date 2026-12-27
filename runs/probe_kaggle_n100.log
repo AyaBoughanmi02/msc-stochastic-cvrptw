@@ -1,0 +1,9 @@
+variant M0 | MEAN-ONLY: no gate, sigma^2 reaches no decision | beta_var randomised over [0.15, 0.6]
+stochastic CVRPTW | seed 1 | cap 25 shift 4.0 tw_half 0.5 | alpha 0.3 beta_var 0.3 eta 0.6 zeta 0.0 omega 1.0 K 24 | tardiness_weight 2.0 | reward hybrid | effective batch 32
+step    10/50 | loss -2.8597 | cost 86.6747 | dist 61.4592 | tard 2.9551 | viol 9.653 | lr 1.49e-04 | 0.2 it/s
+step    20/50 | loss -9.5812 | cost 106.7500 | dist 64.1087 | tard 8.1492 | viol 13.171 | lr 1.97e-04 | 0.3 it/s
+step    30/50 | loss -6.6460 | cost 96.7540 | dist 65.6662 | tard 4.3858 | viol 11.158 | lr 1.04e-04 | 0.3 it/s
+step    40/50 | loss -5.6469 | cost 93.8859 | dist 63.6562 | tard 4.1333 | viol 10.982 | lr 2.96e-05 | 0.3 it/s
+step    50/50 | loss -6.4900 | cost 100.9818 | dist 63.9222 | tard 6.1767 | viol 12.353 | lr 1.00e-06 | 0.3 it/s
+  [eval] step    50 | val_cost 58.2339 (dist 45.1409 tard 1.4215 late 5.12) | best 58.2339  <- saved best
+done. best val_cost 58.2339. checkpoint: /kaggle/working/probe_n100.pt (latest: /kaggle/working/probe_n100_last.pt)
