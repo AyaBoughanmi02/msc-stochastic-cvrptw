@@ -16,3 +16,5 @@ wandb/
 .ipynb_checkpoints/
 external/
 runs/*_console.log
+kaggle_out/
+Claude outputs/
