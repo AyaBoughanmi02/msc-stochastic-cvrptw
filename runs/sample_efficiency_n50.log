@@ -1,0 +1,41 @@
+command: C:\Users\ASUS\Documents\IDEAS\Memoire\code\scripts\sample_efficiency.py --arm hybrid runs\train_M0Hw2k_n50_s99.log runs\train_M0Hw2k_n50_s42.log runs\train_M0Hw2k_n50_s7.log runs\train_M0Hw2k_n50_s1234.log runs\train_M0Hw2k_n50_s2024.log --arm sampled runs\train_M0Sw2k_n50_s99.log runs\train_M0Sw2k_n50_s42.log runs\train_M0Sw2k_n50_s7.log runs\train_M0Sw2k_n50_s1234.log runs\train_M0Sw2k_n50_s2024.log --arm analytic runs\train_M0Aw2k_n50_s99.log runs\train_M0Aw2k_n50_s42.log runs\train_M0Aw2k_n50_s7.log runs\train_M0Aw2k_n50_s1234.log runs\train_M0Aw2k_n50_s2024.log --out runs\sample_efficiency_n50
+
+1. PER RUN  (steps to reach a validation cost <= level; area = time-average of validation cost; lower is faster)
+      arm pos                            log  status    <=22    <=21    <=20  <=19.5     area  late@1000     last
+-----------------------------------------------------------------------------------------------------------------
+   hybrid   1       train_M0Hw2k_n50_s99.log      ok    1000    1500    1500    5500  19.6350       0.48  18.9809
+   hybrid   2       train_M0Hw2k_n50_s42.log      ok    1000    1000    3500    7500  19.7531       0.64  19.1979
+   hybrid   3        train_M0Hw2k_n50_s7.log      ok    1000    2000    3000    4500  19.7458       0.47  19.1209
+   hybrid   4     train_M0Hw2k_n50_s1234.log      ok     500    1000    3000    5000  19.5615       0.51  19.0541
+   hybrid   5     train_M0Hw2k_n50_s2024.log      ok     500    2500    4000    6500  19.6966       0.48  19.0315
+  sampled   1       train_M0Sw2k_n50_s99.log      ok    3000    3000    5000    5000  20.1942       0.62  19.3553
+  sampled   2       train_M0Sw2k_n50_s42.log      ok    1500    3000    7500   12000  20.2950       0.81  19.3853
+  sampled   3        train_M0Sw2k_n50_s7.log      ok    2000    3000    7000    9500  20.5213       0.56  19.4991
+  sampled   4     train_M0Sw2k_n50_s1234.log      ok    2500    3500    5500    7000  20.3663       0.61  19.4834
+  sampled   5     train_M0Sw2k_n50_s2024.log  FAILED   never   never   never   never  55.5938       0.93  55.5934
+ analytic   1       train_M0Aw2k_n50_s99.log      ok    7500   never   never   never  23.0728       0.59  22.4444
+ analytic   2       train_M0Aw2k_n50_s42.log      ok    4000   never   never   never  22.8342       0.56  22.3381
+ analytic   3        train_M0Aw2k_n50_s7.log      ok   13000   never   never   never  23.1295       0.51  22.5003
+ analytic   4     train_M0Aw2k_n50_s1234.log      ok    6500   never   never   never  23.2485       0.53  22.3195
+ analytic   5     train_M0Aw2k_n50_s2024.log      ok    5000   never   never   never  23.3621       0.52  22.2884
+
+2. PER ARM, healthy runs only  (median steps; 'never' counts as larger than any step)
+      arm  healthy    <=22    <=21    <=20  <=19.5  mean area
+-------------------------------------------------------------
+   hybrid    5/5      1000    1500    3000    5500    19.6784
+  sampled    4/5      2250    3000    6250    8250    20.3442
+ analytic    5/5      6500   never   never   never    23.1294
+
+3. PAIRED BY POSITION, each arm vs hybrid  (pairs where both runs are healthy; area diff < 0 = arm learns faster than hybrid)
+  sampled - hybrid: 4 pairs | area diff per pair +0.5592 +0.5419 +0.7755 +0.8048 | mean +0.6704 | all agree: yes
+            steps-to-22 ratio (sampled/hybrid) per pair: 3.00 1.50 2.00 5.00
+            steps-to-21 ratio (sampled/hybrid) per pair: 2.00 3.00 1.50 3.50
+            steps-to-20 ratio (sampled/hybrid) per pair: 3.33 2.14 2.33 1.83
+            steps-to-19.5 ratio (sampled/hybrid) per pair: 0.91 1.60 2.11 1.40
+ analytic - hybrid: 5 pairs | area diff per pair +3.4378 +3.0811 +3.3837 +3.6869 +3.6655 | mean +3.4510 | all agree: yes
+            steps-to-22 ratio (analytic/hybrid) per pair: 7.50 4.00 13.00 13.00 10.00
+            steps-to-21 ratio (analytic/hybrid) per pair: n/a n/a n/a n/a n/a
+            steps-to-20 ratio (analytic/hybrid) per pair: n/a n/a n/a n/a n/a
+            steps-to-19.5 ratio (analytic/hybrid) per pair: n/a n/a n/a n/a n/a
+
+  wrote runs\sample_efficiency_n50.json
