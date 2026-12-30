@@ -66,6 +66,10 @@ def parse_args() -> argparse.Namespace:
                    help="alpha forced on VGT-R arms (None = learned)")
     p.add_argument("--test-size", type=int, default=256)
     p.add_argument("--test-seed", type=int, default=4242)
+    p.add_argument("--n-customers", type=int, default=None,
+                   help="test-instance size; default: the checkpoint's (zero-shot if different)")
+    p.add_argument("--capacity", type=int, default=None,
+                   help="vehicle capacity; default: the checkpoint's")
     p.add_argument("--scenarios", type=int, default=4)
     p.add_argument("--select-days", type=int, default=8,
                    help="independent selection days for the 'saa' rule (seeds 10000+k)")
@@ -122,8 +126,12 @@ def main() -> None:
         for l in ls:
             if float(l.blob["tardiness_weight"]) != weight:
                 raise ValueError("arms disagree on tardiness_weight -- not one problem")
-    data = generate_cvrptw(
-        args.test_size, ref["n_customers"], ref["capacity"],
+        n_cust = ref["n_customers"] if args.n_customers is None else args.n_customers
+        cap = ref["capacity"] if args.capacity is None else args.capacity
+        print(f"instances: n_customers {n_cust} (checkpoint {ref['n_customers']}) | "
+              f"capacity {cap} (checkpoint {ref['capacity']})")
+        data = generate_cvrptw(
+            args.test_size, n_cust, cap,
         service_time=ref["service_time"], shift_end=ref["shift_end"],
         tw_half_width=ref["tw_half_width"], seed=args.test_seed, device=device,
     )
