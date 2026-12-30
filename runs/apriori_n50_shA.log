@@ -1,0 +1,142 @@
+
+===== run started 2026-12-30 19:36:49 =====
+command: C:\Users\ASUS\Documents\IDEAS\Memoire\code\scripts\apriori_study.py --arm M0S checkpoints\n50\M0Sw2k_n50_s99_last.pt checkpoints\n50\M0Sw2k_n50_s42_last.pt checkpoints\n50\M0Sw2k_n50_s7_last.pt checkpoints\n50\M0Sw2k_n50_s1234_last.pt --arm M0H checkpoints\n50\M0Hw2k_n50_s99_last.pt checkpoints\n50\M0Hw2k_n50_s42_last.pt checkpoints\n50\M0Hw2k_n50_s7_last.pt checkpoints\n50\M0Hw2k_n50_s1234_last.pt --arm M0A checkpoints\n50\M0Aw2k_n50_s99_last.pt checkpoints\n50\M0Aw2k_n50_s42_last.pt checkpoints\n50\M0Aw2k_n50_s7_last.pt checkpoints\n50\M0Aw2k_n50_s1234_last.pt --eval-batch-size 4 --rank-rule planned_distance --out runs\apriori_n50_shA
+TRAINING BUDGET of the checkpoints being compared
+  M0Sw2k_n50_s99_last.pt           steps = 15000
+  M0Sw2k_n50_s42_last.pt           steps = 15000
+  M0Sw2k_n50_s7_last.pt            steps = 15000
+  M0Sw2k_n50_s1234_last.pt         steps = 15000
+  M0Hw2k_n50_s99_last.pt           steps = 15000
+  M0Hw2k_n50_s42_last.pt           steps = 15000
+  M0Hw2k_n50_s7_last.pt            steps = 15000
+  M0Hw2k_n50_s1234_last.pt         steps = 15000
+  M0Aw2k_n50_s99_last.pt           steps = 15000
+  M0Aw2k_n50_s42_last.pt           steps = 15000
+  M0Aw2k_n50_s7_last.pt            steps = 15000
+  M0Aw2k_n50_s1234_last.pt         steps = 15000
+  all at 15000 steps -- budget matched
+
+arms: M0S (M0, 4 seeds), M0H (M0, 4 seeds), M0A (M0, 4 seeds)
+gate lambda forced to 0 where present | VGT-R alpha learned
+256 instances (seed 4242) | 4 test days | 8 selection days (saa) | augment=True | tardiness_weight 2.0
+
+  [  1/36] M0S seed 1 beta 0.3 | hindsight 17.6701 | expected 23.8703 | planned_distance 23.6783 | saa 24.1567 | average 24.4906 | 4.6 min
+  [  2/36] M0S seed 2 beta 0.3 | hindsight 17.7640 | expected 23.6821 | planned_distance 23.7606 | saa 23.6371 | average 24.5154 | 9.2 min
+  [  3/36] M0S seed 3 beta 0.3 | hindsight 17.8213 | expected 23.6858 | planned_distance 24.1483 | saa 23.9335 | average 24.6978 | 14.0 min
+  [  4/36] M0S seed 4 beta 0.3 | hindsight 17.7980 | expected 24.0850 | planned_distance 24.1083 | saa 24.0753 | average 24.6430 | 18.5 min
+  [  5/36] M0S seed 1 beta 0.6 | hindsight 18.3166 | expected 28.3580 | planned_distance 27.4756 | saa 28.4117 | average 28.4064 | 23.3 min
+  [  6/36] M0S seed 2 beta 0.6 | hindsight 18.4704 | expected 27.9792 | planned_distance 27.8401 | saa 27.8038 | average 28.5095 | 28.1 min
+  [  7/36] M0S seed 3 beta 0.6 | hindsight 18.4348 | expected 28.1728 | planned_distance 28.4502 | saa 27.8961 | average 28.6702 | 33.1 min
+  [  8/36] M0S seed 4 beta 0.6 | hindsight 18.5140 | expected 28.2194 | planned_distance 27.9241 | saa 27.9859 | average 28.5611 | 37.7 min
+  [  9/36] M0S seed 1 beta 0.9 | hindsight 18.6913 | expected 30.9386 | planned_distance 30.2660 | saa 31.0054 | average 31.0095 | 42.1 min
+  [ 10/36] M0S seed 2 beta 0.9 | hindsight 18.9005 | expected 30.8021 | planned_distance 30.4205 | saa 31.0749 | average 31.2114 | 46.6 min
+  [ 11/36] M0S seed 3 beta 0.9 | hindsight 18.8484 | expected 31.3013 | planned_distance 31.2030 | saa 31.2102 | average 31.3436 | 51.0 min
+  [ 12/36] M0S seed 4 beta 0.9 | hindsight 18.9561 | expected 30.7810 | planned_distance 30.2990 | saa 30.7954 | average 31.1672 | 55.5 min
+  [ 13/36] M0H seed 1 beta 0.3 | hindsight 17.4474 | expected 23.3840 | planned_distance 23.3216 | saa 23.5878 | average 24.0269 | 59.9 min
+  [ 14/36] M0H seed 2 beta 0.3 | hindsight 17.6029 | expected 23.5204 | planned_distance 23.4034 | saa 23.5501 | average 24.1144 | 64.3 min
+  [ 15/36] M0H seed 3 beta 0.3 | hindsight 17.5145 | expected 23.2489 | planned_distance 23.2555 | saa 23.4664 | average 24.0902 | 68.8 min
+  [ 16/36] M0H seed 4 beta 0.3 | hindsight 17.5335 | expected 23.4260 | planned_distance 23.7642 | saa 23.8177 | average 24.0393 | 73.1 min
+  [ 17/36] M0H seed 1 beta 0.6 | hindsight 18.0270 | expected 27.7651 | planned_distance 27.1673 | saa 27.0370 | average 27.8920 | 77.5 min
+  [ 18/36] M0H seed 2 beta 0.6 | hindsight 18.2801 | expected 28.0009 | planned_distance 26.8964 | saa 27.7722 | average 28.0569 | 81.8 min
+  [ 19/36] M0H seed 3 beta 0.6 | hindsight 18.1838 | expected 27.0703 | planned_distance 26.7452 | saa 27.3179 | average 27.9120 | 86.2 min
+  [ 20/36] M0H seed 4 beta 0.6 | hindsight 18.2613 | expected 27.7825 | planned_distance 27.6231 | saa 27.6282 | average 27.9433 | 90.6 min
+  [ 21/36] M0H seed 1 beta 0.9 | hindsight 18.4636 | expected 30.1120 | planned_distance 29.5304 | saa 30.0222 | average 30.4396 | 95.0 min
+  [ 22/36] M0H seed 2 beta 0.9 | hindsight 18.7472 | expected 30.6447 | planned_distance 29.3543 | saa 30.2516 | average 30.4936 | 99.5 min
+  [ 23/36] M0H seed 3 beta 0.9 | hindsight 18.6249 | expected 29.7209 | planned_distance 29.1906 | saa 30.3066 | average 30.5054 | 103.9 min
+  [ 24/36] M0H seed 4 beta 0.9 | hindsight 18.6574 | expected 30.0309 | planned_distance 29.7564 | saa 30.3092 | average 30.4934 | 108.4 min
+  [ 25/36] M0A seed 1 beta 0.3 | hindsight 21.1344 | expected 24.7125 | planned_distance 24.7739 | saa 25.0142 | average 25.6225 | 113.1 min
+  [ 26/36] M0A seed 2 beta 0.3 | hindsight 21.1579 | expected 24.8402 | planned_distance 24.3747 | saa 24.7516 | average 25.4263 | 117.8 min
+  [ 27/36] M0A seed 3 beta 0.3 | hindsight 21.0935 | expected 24.6162 | planned_distance 24.5759 | saa 24.8721 | average 25.5910 | 122.4 min
+  [ 28/36] M0A seed 4 beta 0.3 | hindsight 21.0410 | expected 24.6413 | planned_distance 24.6651 | saa 25.0266 | average 25.5557 | 127.2 min
+  [ 29/36] M0A seed 1 beta 0.6 | hindsight 22.5827 | expected 29.3419 | planned_distance 28.7050 | saa 29.4148 | average 29.6498 | 132.1 min
+  [ 30/36] M0A seed 2 beta 0.6 | hindsight 22.7344 | expected 29.0915 | planned_distance 28.5085 | saa 29.4477 | average 29.4971 | 136.8 min
+  [ 31/36] M0A seed 3 beta 0.6 | hindsight 22.5391 | expected 28.9197 | planned_distance 28.4999 | saa 29.3313 | average 29.7037 | 141.8 min
+  [ 32/36] M0A seed 4 beta 0.6 | hindsight 22.4356 | expected 29.0487 | planned_distance 28.9218 | saa 29.4490 | average 29.6036 | 147.0 min
+  [ 33/36] M0A seed 1 beta 0.9 | hindsight 23.7162 | expected 31.9444 | planned_distance 31.4437 | saa 32.2179 | average 32.5662 | 151.9 min
+  [ 34/36] M0A seed 2 beta 0.9 | hindsight 23.9361 | expected 32.2825 | planned_distance 31.3277 | saa 32.0658 | average 32.4471 | 156.9 min
+  [ 35/36] M0A seed 3 beta 0.9 | hindsight 23.6994 | expected 32.2230 | planned_distance 31.2282 | saa 31.9245 | average 32.6720 | 161.8 min
+  [ 36/36] M0A seed 4 beta 0.9 | hindsight 23.5241 | expected 32.4359 | planned_distance 31.7881 | saa 32.6118 | average 32.5791 | 166.8 min
+
+1. COST PER CHOICE RULE (seed-averaged; lower is better)
+       arm  beta        hindsight         expected planned_distance              saa          average
+-----------------------------------------------------------------------------------------------------
+       M0S   0.3          17.7634          23.8308          23.9239          23.9507          24.5867
+       M0S   0.6          18.4339          28.1824          27.9225          28.0244          28.5368
+       M0S   0.9          18.8491          30.9557          30.5472          31.0215          31.1829
+       M0H   0.3          17.5246          23.3948          23.4362          23.6055          24.0677
+       M0H   0.6          18.1880          27.6547          27.1080          27.4388          27.9511
+       M0H   0.9          18.6233          30.1272          29.4579          30.2224          30.4830
+       M0A   0.3          21.1067          24.7026          24.5974          24.9161          25.5489
+       M0A   0.6          22.5729          29.1005          28.6588          29.4107          29.6135
+       M0A   0.9          23.7189          32.2214          31.4469          32.2050          32.5661
+
+2a. DOES CHOOSING BY PLANNED DISTANCE BEAT NO SELECTION?  planned_distance - average
+       arm  beta      diff                95% CI     d dist   d late   per-seed diff            all agree
+---------------------------------------------------------------------------------------------------------
+       M0S   0.3   -0.6628 [ -0.8391,  -0.4866]    -0.8556  +0.0165   -0.8122 -0.7548 -0.5495 -0.5347   yes
+       M0S   0.6   -0.6143 [ -0.8758,  -0.3528]    -0.8275  +0.0234   -0.9308 -0.6694 -0.2200 -0.6370   yes
+       M0S   0.9   -0.6358 [ -0.9340,  -0.3376]    -0.7871  -0.0011   -0.7435 -0.7909 -0.1406 -0.8682   yes
+       M0H   0.3   -0.6315 [ -0.7950,  -0.4680]    -0.7944  +0.0812   -0.7052 -0.7110 -0.8347 -0.2751   yes
+       M0H   0.6   -0.8431 [ -1.1196,  -0.5665]    -0.7509  +0.0331   -0.7247 -1.1605 -1.1667 -0.3202   yes
+       M0H   0.9   -1.0251 [ -1.3734,  -0.6768]    -0.7194  +0.0151   -0.9091 -1.1393 -1.3149 -0.7370   yes
+       M0A   0.3   -0.9515 [ -1.0851,  -0.8178]    -1.0858  +0.0341   -0.8486 -1.0516 -1.0151 -0.8906   yes
+       M0A   0.6   -0.9547 [ -1.1692,  -0.7403]    -1.0345  +0.0199   -0.9448 -0.9886 -1.2038 -0.6818   yes
+       M0A   0.9   -1.1192 [ -1.3919,  -0.8464]    -1.0096  -0.0231   -1.1225 -1.1194 -1.4437 -0.7910   yes
+
+2b. DOES THE ANALYTIC EXPECTED COST BEAT NO SELECTION?  expected - average
+       arm  beta      diff                95% CI     d dist   d late   per-seed diff            all agree
+---------------------------------------------------------------------------------------------------------
+       M0S   0.3   -0.7559 [ -0.9077,  -0.6040]    -0.1703  -0.1930   -0.6202 -0.8333 -1.0119 -0.5581   yes
+       M0S   0.6   -0.3544 [ -0.6425,  -0.0664]    +0.0217  -0.1355   -0.0484 -0.5303 -0.4974 -0.3416   yes
+       M0S   0.9   -0.2272 [ -0.6372,  +0.1828]    +0.0640  -0.1049   -0.0710 -0.4093 -0.0424 -0.3862   yes
+       M0H   0.3   -0.6729 [ -0.8586,  -0.4871]    -0.1614  -0.1783   -0.6429 -0.5941 -0.8413 -0.6133   yes
+       M0H   0.6   -0.2963 [ -0.5533,  -0.0394]    +0.0041  -0.1146   -0.1269 -0.0560 -0.8416 -0.1608   yes
+       M0H   0.9   -0.3559 [ -0.7032,  -0.0085]    +0.0611  -0.1296   -0.3275 +0.1511 -0.7845 -0.4625   NO
+       M0A   0.3   -0.8463 [ -0.9795,  -0.7131]    -0.8391  -0.0084   -0.9100 -0.5861 -0.9748 -0.9144   yes
+       M0A   0.6   -0.5131 [ -0.7484,  -0.2778]    -0.3796  -0.0575   -0.3078 -0.4056 -0.7840 -0.5549   yes
+       M0A   0.9   -0.3446 [ -0.6353,  -0.0540]    -0.1273  -0.0791   -0.6218 -0.1646 -0.4489 -0.1432   yes
+
+2c. DOES SAA BEAT NO SELECTION?  saa - average
+       arm  beta      diff                95% CI     d dist   d late   per-seed diff            all agree
+---------------------------------------------------------------------------------------------------------
+       M0S   0.3   -0.6360 [ -0.8098,  -0.4622]    -0.4468  -0.0509   -0.3339 -0.8783 -0.7643 -0.5677   yes
+       M0S   0.6   -0.5124 [ -0.7901,  -0.2347]    -0.3477  -0.0418   +0.0053 -0.7057 -0.7741 -0.5751   NO
+       M0S   0.9   -0.1614 [ -0.5447,  +0.2218]    -0.3225  -0.0216   -0.0041 -0.1365 -0.1334 -0.3719   yes
+       M0H   0.3   -0.4622 [ -0.6311,  -0.2933]    -0.4062  -0.0179   -0.4390 -0.5643 -0.6238 -0.2216   yes
+       M0H   0.6   -0.5122 [ -0.8143,  -0.2102]    -0.3031  -0.0457   -0.8551 -0.2847 -0.5941 -0.3151   yes
+       M0H   0.9   -0.2606 [ -0.5910,  +0.0698]    -0.2534  -0.0005   -0.4174 -0.2420 -0.1989 -0.1842   yes
+       M0A   0.3   -0.6327 [ -0.7709,  -0.4946]    -0.7199  +0.0224   -0.6083 -0.6747 -0.7189 -0.5291   yes
+       M0A   0.6   -0.2028 [ -0.5090,  +0.1035]    -0.5069  +0.0536   -0.2349 -0.0493 -0.3724 -0.1545   yes
+       M0A   0.9   -0.3611 [ -0.6247,  -0.0976]    -0.4300  +0.0247   -0.3483 -0.3813 -0.7475 +0.0327   NO
+
+2d. DOES THE VARIANCE HELP THE CHOICE?  saa - planned_distance (negative = uncertainty-aware choice cheaper)
+       arm  beta      diff                95% CI     d dist   d late   per-seed diff            all agree
+---------------------------------------------------------------------------------------------------------
+       M0S   0.3   +0.0268 [ -0.2132,  +0.2668]    +0.4089  -0.0674   +0.4784 -0.1235 -0.2148 -0.0330   NO
+       M0S   0.6   +0.1019 [ -0.2570,  +0.4607]    +0.4798  -0.0652   +0.9361 -0.0363 -0.5541 +0.0619   NO
+       M0S   0.9   +0.4743 [ -0.0210,  +0.9697]    +0.4646  -0.0205   +0.7394 +0.6544 +0.0072 +0.4963   yes
+       M0H   0.3   +0.1693 [ -0.0545,  +0.3931]    +0.3882  -0.0991   +0.2662 +0.1467 +0.2109 +0.0535   yes
+       M0H   0.6   +0.3308 [ -0.0209,  +0.6825]    +0.4477  -0.0789   -0.1303 +0.8758 +0.5727 +0.0051   NO
+       M0H   0.9   +0.7645 [ +0.3124,  +1.2166]    +0.4661  -0.0156   +0.4918 +0.8973 +1.1160 +0.5528   yes
+       M0A   0.3   +0.3187 [ +0.1403,  +0.4971]    +0.3659  -0.0117   +0.2403 +0.3769 +0.2961 +0.3615   yes
+       M0A   0.6   +0.7520 [ +0.3783,  +1.1256]    +0.5276  +0.0337   +0.7099 +0.9393 +0.8314 +0.5273   yes
+       M0A   0.9   +0.7581 [ +0.3947,  +1.1214]    +0.5796  +0.0479   +0.7742 +0.7381 +0.6963 +0.8237   yes
+
+3. HOW OPTIMISTIC WERE THE EARLIER TABLES?  hindsight - planned_distance
+       M0S: beta 0.3: -6.1605  beta 0.6: -9.4886  beta 0.9: -11.6981
+       M0H: beta 0.3: -5.9116  beta 0.6: -8.9200  beta 0.9: -10.8346
+       M0A: beta 0.3: -3.4907  beta 0.6: -6.0858  beta 0.9: -7.7280
+
+4. DEPLOYABLE MODEL RANKING (rule 'planned_distance'), each arm - M0S, paired; degradation = cost(beta 0.9) - cost(beta 0.3)
+       arm   beta       arm       M0S      diff                95% CI   per-seed diff            all agree
+----------------------------------------------------------------------------------------------------------
+       M0H    0.3   23.4362   23.9239   -0.4877 [ -0.7395,  -0.2358]   -0.3567 -0.3572 -0.8928 -0.3441   yes
+       M0H    0.6   27.1080   27.9225   -0.8145 [ -1.2189,  -0.4101]   -0.3083 -0.9437 -1.7050 -0.3010   yes
+       M0H    0.9   29.4579   30.5472   -1.0892 [ -1.5380,  -0.6405]   -0.7356 -1.0662 -2.0125 -0.5427   yes
+       M0H  degr.    6.0217    6.6233   -0.6016 [ -0.9599,  -0.2432]
+       M0A    0.3   24.5974   23.9239   +0.6735 [ +0.3948,  +0.9523]   +1.0955 +0.6141 +0.4277 +0.5568   yes
+       M0A    0.6   28.6588   27.9225   +0.7363 [ +0.2509,  +1.2216]   +1.2293 +0.6683 +0.0497 +0.9977   yes
+       M0A    0.9   31.4469   30.5472   +0.8998 [ +0.3427,  +1.4569]   +1.1776 +0.9071 +0.0252 +1.4891   yes
+       M0A  degr.    6.8495    6.6233   +0.2262 [ -0.1852,  +0.6376]
+
+  wrote runs\apriori_n50_shA.json
