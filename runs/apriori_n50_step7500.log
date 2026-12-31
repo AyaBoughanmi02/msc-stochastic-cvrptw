@@ -1,0 +1,69 @@
+
+===== run started 2026-12-31 17:13:08 =====
+command: C:\Users\ASUS\Documents\IDEAS\Memoire\code\scripts\apriori_study.py --arm M0S checkpoints\n50\M0Sw2k_n50_s99_step7500.pt checkpoints\n50\M0Sw2k_n50_s42_step7500.pt checkpoints\n50\M0Sw2k_n50_s7_step7500.pt checkpoints\n50\M0Sw2k_n50_s1234_step7500.pt --arm M0H checkpoints\n50\M0Hw2k_n50_s99_step7500.pt checkpoints\n50\M0Hw2k_n50_s42_step7500.pt checkpoints\n50\M0Hw2k_n50_s7_step7500.pt checkpoints\n50\M0Hw2k_n50_s1234_step7500.pt --beta-var 0.6 --eval-batch-size 4 --rank-rule planned_distance --out runs\apriori_n50_step7500
+TRAINING BUDGET of the checkpoints being compared
+  M0Sw2k_n50_s99_step7500.pt       steps = 7500
+  M0Sw2k_n50_s42_step7500.pt       steps = 7500
+  M0Sw2k_n50_s7_step7500.pt        steps = 7500
+  M0Sw2k_n50_s1234_step7500.pt     steps = 7500
+  M0Hw2k_n50_s99_step7500.pt       steps = 7500
+  M0Hw2k_n50_s42_step7500.pt       steps = 7500
+  M0Hw2k_n50_s7_step7500.pt        steps = 7500
+  M0Hw2k_n50_s1234_step7500.pt     steps = 7500
+  all at 7500 steps -- budget matched
+
+instances: n_customers 50 (checkpoint 50) | capacity 25 (checkpoint 25)
+arms: M0S (M0, 4 seeds), M0H (M0, 4 seeds)
+gate lambda forced to 0 where present | VGT-R alpha learned
+256 instances (seed 4242) | 4 test days | 8 selection days (saa) | augment=True | tardiness_weight 2.0
+
+  [  1/8] M0S seed 1 beta 0.6 | hindsight 18.9855 | expected 28.7056 | planned_distance 27.7758 | saa 28.7104 | average 29.3241 | 4.8 min
+  [  2/8] M0S seed 2 beta 0.6 | hindsight 18.3566 | expected 29.0522 | planned_distance 28.3177 | saa 29.0728 | average 29.5024 | 9.5 min
+  [  3/8] M0S seed 3 beta 0.6 | hindsight 18.8438 | expected 29.0503 | planned_distance 28.5165 | saa 29.2086 | average 29.5144 | 14.4 min
+  [  4/8] M0S seed 4 beta 0.6 | hindsight 18.5248 | expected 28.8666 | planned_distance 29.0438 | saa 29.2589 | average 29.8222 | 19.0 min
+  [  5/8] M0H seed 1 beta 0.6 | hindsight 17.9186 | expected 28.0711 | planned_distance 27.3453 | saa 27.6741 | average 28.5570 | 23.6 min
+  [  6/8] M0H seed 2 beta 0.6 | hindsight 18.1900 | expected 27.9282 | planned_distance 27.6170 | saa 28.2414 | average 28.5450 | 28.4 min
+  [  7/8] M0H seed 3 beta 0.6 | hindsight 18.7987 | expected 28.0662 | planned_distance 27.2810 | saa 28.1988 | average 28.5434 | 33.3 min
+  [  8/8] M0H seed 4 beta 0.6 | hindsight 18.0752 | expected 28.3574 | planned_distance 28.1107 | saa 27.9014 | average 28.6941 | 38.6 min
+
+1. COST PER CHOICE RULE (seed-averaged; lower is better)
+       arm  beta        hindsight         expected planned_distance              saa          average
+-----------------------------------------------------------------------------------------------------
+       M0S   0.6          18.6777          28.9187          28.4135          29.0627          29.5408
+       M0H   0.6          18.2456          28.1057          27.5885          28.0040          28.5849
+
+2a. DOES CHOOSING BY PLANNED DISTANCE BEAT NO SELECTION?  planned_distance - average
+       arm  beta      diff                95% CI     d dist   d late   per-seed diff            all agree
+---------------------------------------------------------------------------------------------------------
+       M0S   0.6   -1.1273 [ -1.4130,  -0.8416]    -1.0344  -0.0361   -1.5482 -1.1847 -0.9978 -0.7784   yes
+       M0H   0.6   -0.9964 [ -1.2553,  -0.7374]    -0.8052  -0.0260   -1.2117 -0.9281 -1.2624 -0.5833   yes
+
+2b. DOES THE ANALYTIC EXPECTED COST BEAT NO SELECTION?  expected - average
+       arm  beta      diff                95% CI     d dist   d late   per-seed diff            all agree
+---------------------------------------------------------------------------------------------------------
+       M0S   0.6   -0.6221 [ -0.8986,  -0.3456]    +0.1064  -0.2436   -0.6185 -0.4503 -0.4641 -0.9556   yes
+       M0H   0.6   -0.4792 [ -0.7625,  -0.1958]    -0.0611  -0.1866   -0.4859 -0.6168 -0.4772 -0.3367   yes
+
+2c. DOES SAA BEAT NO SELECTION?  saa - average
+       arm  beta      diff                95% CI     d dist   d late   per-seed diff            all agree
+---------------------------------------------------------------------------------------------------------
+       M0S   0.6   -0.4781 [ -0.8090,  -0.1472]    -0.4418  -0.0363   -0.6137 -0.4297 -0.3058 -0.5632   yes
+       M0H   0.6   -0.5809 [ -0.8129,  -0.3489]    -0.3433  -0.0389   -0.8828 -0.3036 -0.3446 -0.7926   yes
+
+2d. DOES THE VARIANCE HELP THE CHOICE?  saa - planned_distance (negative = uncertainty-aware choice cheaper)
+       arm  beta      diff                95% CI     d dist   d late   per-seed diff            all agree
+---------------------------------------------------------------------------------------------------------
+       M0S   0.6   +0.6492 [ +0.2034,  +1.0950]    +0.5926  -0.0002   +0.9345 +0.7550 +0.6920 +0.2152   yes
+       M0H   0.6   +0.4155 [ +0.0993,  +0.7316]    +0.4619  -0.0129   +0.3288 +0.6245 +0.9178 -0.2093   NO
+
+3. HOW OPTIMISTIC WERE THE EARLIER TABLES?  hindsight - planned_distance
+       M0S: beta 0.6: -9.7358
+       M0H: beta 0.6: -9.3429
+
+4. DEPLOYABLE MODEL RANKING (rule 'planned_distance'), each arm - M0S, paired; degradation = cost(beta 0.6) - cost(beta 0.6)
+       arm   beta       arm       M0S      diff                95% CI   per-seed diff            all agree
+----------------------------------------------------------------------------------------------------------
+       M0H    0.6   27.5885   28.4135   -0.8250 [ -1.2339,  -0.4160]   -0.4305 -0.7008 -1.2356 -0.9330   yes
+       M0H  degr.    0.0000    0.0000   +0.0000 [ +0.0000,  +0.0000]
+
+  wrote runs\apriori_n50_step7500.json
