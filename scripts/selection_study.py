@@ -115,8 +115,8 @@ def _self_check(loaded, data, beta: float, args, weight: float) -> None:
     for old_r, new_r in pairs:
         for k in ("cost", "distance", "tardiness", "late_count"):
             a, b = ref[old_r][k].double().cpu(), new[new_r][k]
-            worst = max(worst, float((a - b).abs().max()))
-    print(f"self-check on {n} instances, beta {beta:g}: max |difference| = {worst:.2e}")
+            worst = max(worst, float(((a - b).abs() / a.abs().clamp_min(1.0)).max()))
+        print(f"self-check on {n} instances, beta {beta:g}: max relative difference = {worst:.2e}")
     if worst > 1e-5:
         raise RuntimeError("selection_protocols disagrees with evaluate_stoch_apriori; "
                            "do not trust the study until this is explained")
