@@ -111,13 +111,19 @@ def _self_check(loaded, data, beta: float, args, weight: float) -> None:
         cc = collect_candidate_costs(loaded.policy, sub, cfg, n_selection_days=8, **kw)
     new = apply_rules(cc, ks=(8,), ns=(), n_subsets=0)
     pairs = [(r, r) for r in _SELF_CHECK_RULES] + [("saa", "saa_out_K8")]
-    worst = 0.0
+    worst = {}
     for old_r, new_r in pairs:
+        worst[old_r] = 0.0
         for k in ("cost", "distance", "tardiness", "late_count"):
             a, b = ref[old_r][k].double().cpu(), new[new_r][k]
-            worst = max(worst, float(((a - b).abs() / a.abs().clamp_min(1.0)).max()))
-        print(f"self-check on {n} instances, beta {beta:g}: max relative difference = {worst:.2e}")
-    if worst > 1e-5:
+            worst[old_r] = max(worst[old_r],
+                               float(((a - b).abs() / a.abs().clamp_min(1.0)).max()))
+    print(f"self-check on {n} instances, beta {beta:g}: max relative difference "
+          + ", ".join(f"{r} {v:.2e}" for r, v in worst.items()))
+    # 'average' is the mean over all candidates: a near-tie flip in one candidate on the
+    # GPU moves it by ~1e-5 relative; the rules that pick a route must match strictly
+    tol = {r: (1e-4 if r == "average" else 1e-5) for r in worst}
+    if any(worst[r] > tol[r] for r in worst):
         raise RuntimeError("selection_protocols disagrees with evaluate_stoch_apriori; "
                            "do not trust the study until this is explained")
 
